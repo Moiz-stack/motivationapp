@@ -1,6 +1,6 @@
-import { View, Text, StyleSheet, TouchableOpacity, Alert, Platform, Linking } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Alert, Platform, ScrollView } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { Info, Heart, Star, Coffee, Github } from 'lucide-react-native';
+import { Info, Heart, Star, Coffee } from 'lucide-react-native';
 
 export default function Settings() {
   const handleAbout = () => {
@@ -8,28 +8,6 @@ export default function Settings() {
       'About Daily Motivation',
       'A minimalist app designed to inspire you with carefully curated motivational quotes. All quotes are stored locally for offline access.\n\nVersion 1.0.0\n\nBuilt with ❤️ using React Native & Expo',
       [{ text: 'Got it!' }]
-    );
-  };
-
-  const handleFeedback = () => {
-    Alert.alert(
-      'Share Feedback',
-      'We\'d love to hear from you! Your feedback helps us make the app better.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Send Feedback', onPress: () => console.log('Feedback feature coming soon!') }
-      ]
-    );
-  };
-
-  const handleRate = () => {
-    Alert.alert(
-      'Rate the App',
-      'If you\'re enjoying Daily Motivation, please consider rating us on the App Store!',
-      [
-        { text: 'Maybe Later', style: 'cancel' },
-        { text: 'Rate Now', onPress: () => console.log('Rating feature coming soon!') }
-      ]
     );
   };
 
@@ -49,7 +27,11 @@ export default function Settings() {
         </View>
       </View>
 
-      <View style={styles.content}>
+      <ScrollView 
+        style={styles.scrollView} 
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={true}
+      >
         {/* Features Section */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>What makes us special</Text>
@@ -88,30 +70,6 @@ export default function Settings() {
               </View>
             </View>
           </TouchableOpacity>
-
-          <TouchableOpacity style={styles.card} onPress={handleRate}>
-            <View style={styles.cardLeft}>
-              <View style={[styles.cardIcon, { backgroundColor: '#FEF3C7' }]}>
-                <Star size={20} color="#F59E0B" />
-              </View>
-              <View>
-                <Text style={styles.cardTitle}>Rate the app</Text>
-                <Text style={styles.cardSubtitle}>Help others discover inspiration</Text>
-              </View>
-            </View>
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.card} onPress={handleFeedback}>
-            <View style={styles.cardLeft}>
-              <View style={[styles.cardIcon, { backgroundColor: '#ECFDF5' }]}>
-                <Heart size={20} color="#10B981" />
-              </View>
-              <View>
-                <Text style={styles.cardTitle}>Send feedback</Text>
-                <Text style={styles.cardSubtitle}>Share your thoughts with us</Text>
-              </View>
-            </View>
-          </TouchableOpacity>
         </View>
 
         {/* Footer */}
@@ -123,7 +81,7 @@ export default function Settings() {
             Thank you for choosing Daily Motivation ✨
           </Text>
         </View>
-      </View>
+      </ScrollView>
     </View>
   );
 }
@@ -191,8 +149,10 @@ const styles = StyleSheet.create({
     color: '#6B7280',
     fontWeight: '500',
   },
-  content: {
+  scrollView: {
     flex: 1,
+  },
+  content: {
     paddingHorizontal: 24,
     paddingTop: 32,
     paddingBottom: 40,
@@ -285,7 +245,7 @@ const styles = StyleSheet.create({
   },
   footer: {
     alignItems: 'center',
-    marginTop: 'auto',
+    marginTop: 32,
     paddingTop: 20,
   },
   footerText: {

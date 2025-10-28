@@ -29,6 +29,9 @@
       "eas": {
         "projectId": "3aa84486-171a-46d3-88f9-e0c0d6924be4"
       }
+    },
+    "android": {
+      "package": "motivation.app"
     }
   }
 }
