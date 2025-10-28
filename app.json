@@ -31,7 +31,7 @@
       }
     },
     "android": {
-      "package": "motivation.app"
+      "package": "com.bolt.motivation"
     }
   }
 }
